@@ -22,8 +22,9 @@ pkgs.buildGoModule {
   # version is newer than nixpkgs' bundled patch version.
   env.GOTOOLCHAIN = "auto";
 
-  # Git is required for tests
-  nativeBuildInputs = [ pkgs.git ];
+  # CGO needs ICU headers/libs for go-icu-regex (Dolt dependency)
+  buildInputs = [ pkgs.icu ];
+  nativeBuildInputs = [ pkgs.git pkgs.pkg-config ];
 
   meta = with pkgs.lib; {
     description = "beads (bd) - An issue tracker designed for AI-supervised coding workflows";
